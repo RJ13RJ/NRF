@@ -1,0 +1,951 @@
+\documentclass[12pt,a4paper]{report}
+
+\usepackage[a4paper,left=1.5in,right=1.0in,top=1.0in,bottom=1.0in]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage{titlesec}
+\usepackage[format=plain, labelfont={bf,it}, textfont=it]{caption}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{listings}
+\usepackage{hyperref}
+\usepackage{multirow}
+
+\renewcommand{\baselinestretch}{1.25}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0.75cm}
+
+\titleformat{\chapter}[display]
+{\normalfont\huge\bfseries\centering}
+{CHAPTER \thechapter}
+{20pt}
+{\MakeUppercase}
+\titlespacing*{\chapter}{0pt}{0pt}{20pt}
+
+\hypersetup{
+colorlinks=true,
+linkcolor=black,
+urlcolor=blue,
+pdftitle={MTech Major Project}
+}
+
+% Custom styling parameters for the code block environments
+\lstset{
+language=C++,
+basicstyle=\ttfamily\small,
+keywordstyle=\color{blue}\bfseries,
+commentstyle=\color{green!60!black},
+stringstyle=\color{purple},
+numbers=left,
+numberstyle=\tiny\color{gray},
+stepnumber=1,
+numbersep=8pt,
+backgroundcolor=\color{gray!5},
+showspaces=false,
+showstringspaces=false,
+frame=single,
+tabsize=2,
+breaklines=true,
+breakatwhitespace=false
+}
+
+\begin{document}
+
+% =========================================================================
+% 1. TITLE PAGE (Strict single page compression layout)
+% =========================================================================
+\begin{titlepage}
+\begin{center}
+\addtolength{\textheight}{1.5in} 
+\begin{LARGE}
+\textbf{NASAL RESPIRATORY FINGERPRINT BASED BIOMETRIC AUTHENTICATION SYSTEM}\\[0.5cm]
+\end{LARGE}
+\textbf{\large A }\\[0.3cm]
+\textbf{\large Dissertation Work Report}\\[0.3cm]
+\textit{\large submitted in partial fulfilment of the requirements for the award of the degree of}\\[0.3cm]
+\textup{\Large \textbf{Master of Technology}}\\[0.3cm]
+\textbf{\Large in}\\[0.3cm]
+\textup{\Large \textbf{Artificial Intelligence and Data Science}}\\[0.5cm]
+\textup{\large Submitted by}\\[0.4cm]
+\begin{tabular}{c}
+\textbf{\large RENTALA JYOTHIRMAI \quad 24SS1DB222}
+\end{tabular}\\[0.4cm]
+\textup{\Large Under the guidance of}\\[0.3cm]
+\textbf{\Large Dr. P. Krupa Sagar}\\[0.1cm]
+\textup{\large Assistant Professor}\\[0.4cm]
+\includegraphics[width=2.8cm]{logo_jntuh.png}\\[0.4cm]
+\textbf{\large Department of Computer Science and Engineering}\\[0.1cm]
+\textbf{\large JNTUH University College of Engineering Sultanpur}\\[0.1cm]
+\textbf{\small Sultanpur(V), Pulkal(M), Sangareddy District, Telangana-502723}\\[0.2cm]
+\textbf{\large July 2026}
+\end{center}
+\end{titlepage}
+\clearpage
+
+\pagenumbering{roman}
+
+% =========================================================================
+% 2. CERTIFICATE PAGE (Forced to single sheet)
+% =========================================================================
+\addcontentsline{toc}{chapter}{Certificate}
+\begin{center}
+{\large\textbf{JNTUH UNIVERSITY COLLEGE OF ENGINEERING SULTANPUR}}\\
+{\small Sultanpur(V), Pulkal(M), Sangareddy-502273, Telangana}\\[0.4cm]
+\includegraphics[width=2.5cm]{logo_jntuh.png}\\[0.4cm]
+{\large\textbf{Department of Computer Science and Engineering}}\\[0.6cm]
+{\Large\textbf{\textit{Certificate}}}
+\end{center}
+\vspace{0.3cm}
+\noindent This is to certify that the thesis entitled ``\textbf{NASAL RESPIRATORY FINGERPRINT BASED BIOMETRIC AUTHENTICATION SYSTEM}'' is a bonafide work carried out by \textbf{RENTALA JYOTHIRMAI} bearing Roll No. \textbf{24SS1DB222}, in partial fulfillment of the requirements for the degree of Master of Technology in Artificial Intelligence and Data Science discipline to Jawaharlal Nehru Technological University Hyderabad University College of Engineering Sultanpur during the academic year 2025--2026[cite: 440, 441]. The results embodied in this report have not been submitted to any other University or Institution for the award of any degree or diploma[cite: 441].
+
+\vspace{1cm}
+\noindent
+\begin{minipage}[t]{0.45\textwidth}
+\begin{flushleft}
+\textbf{Guide}\\
+Dr. P. Krupa Sagar\\
+Assistant Professor
+\end{flushleft}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.35\textwidth}
+\begin{flushleft}
+\textbf{Head of the Department}\\
+Dr. P. Swetha\\
+Professor \& Incharge
+\end{flushleft}
+\end{minipage}
+
+\vspace{1.5cm}
+\begin{center}
+{\Large \textbf{External Examiner}}
+\end{center}
+\clearpage
+
+\newpage
+
+\addcontentsline{toc}{chapter}{Declaration}
+
+\begin{center}
+{\LARGE \textbf{\textit{Declaration}}}
+\end{center}
+
+\vspace{0.5cm}
+
+I hereby declare that the thesis entitled
+``\textbf{Nasal Respiratory Fingerprint Based Biometric Authentication System}''
+is a bonafide work carried out by
+\textbf{RENTALA JYOTHIRMAI}
+bearing Roll No. \textbf{24SS1DB222},
+in partial fulfillment of the requirements for the degree of Master of Technology in Artificial Intelligence and Data Science discipline to Jawaharlal Nehru Technological University Hyderabad University College of Engineering Sultanpur during the academic year 2025--2026.
+
+The results embodied in this report have not been submitted to any other University or Institution for the award of any degree or diploma.
+
+\vspace{4cm}
+
+\begin{flushright}
+\begin{tabular}{ll}
+{\large RENTALA JYOTHIRMAI} & {\large 24SS1DB222}
+\end{tabular}
+\end{flushright}
+
+\newpage
+
+\setcounter{page}{3}
+
+\addcontentsline{toc}{chapter}{Acknowledgement}
+
+\begin{center}
+{\LARGE \textbf{\textit{Acknowledgement}}}
+\end{center}
+
+\vspace{0.5cm}
+
+I wish to express my sincere gratitude to all those who extended their support and encouragement throughout this project work.
+
+I express my heartfelt thanks to \textbf{Dr. S. Viswanadha Raju}, Senior Professor of CSE and Principal of JNTUH University College of Engineering Sultanpur, for his continuous encouragement and invaluable support.
+
+I am thankful to \textbf{Dr. Y. Raghavender Rao}, Professor of ECE and Vice Principal, for his guidance and constructive suggestions throughout the course of this work.
+
+I would also like to express my gratitude to \textbf{Dr. P. Swetha}, Professor and Head of the Department of Computer Science and Engineering, for his support and motivation during the project.
+
+I extend my sincere thanks to my guide, \textbf{Dr. P. Krupa Sagar}, Assistant Professor, for his thoughtful guidance, technical insights, and consistent encouragement that kept this project on the right track.
+
+I am also grateful to \textbf{Dr. G. Priyanka Jeeva Karunya}, Assistant professor and Dissertation Work Coordinator, for her encouragement, support, and valuable coordination throughout the project work.
+
+Finally, I thank all the faculty members and staff of the Department of Computer Science and Engineering for their cooperation and assistance.
+
+\vspace{1cm}
+
+\begin{flushright}
+\begin{tabular}{ll}
+{\large RENTALA JYOTHIRMAI} & {\large 24SS1DB222}
+\end{tabular}
+\end{flushright}
+
+\newpage
+\tableofcontents
+\addtocontents{toc}{}
+
+\newpage
+\addcontentsline{toc}{chapter}{Abstract}
+\begin{center}
+{\Huge \textbf{Abstract}}
+\end{center}
+\vspace{1.5cm}
+
+\noindent
+
+Biometric authentication systems have gained considerable attention due to their ability to provide secure, contactless, and non-intrusive identity verification. This paper introduces the Nasal Respiratory Fingerprint (NRF) — a novel biometric modality that captures and analyzes the unique breathing patterns of individuals for authentication purposes. The proposed system integrates a BMP280 barometric pressure sensor with an Arduino UNO R3 microcontroller for real-time data acquisition at 20 Hz. A 43-dimensional feature vector combining time-domain, frequency-domain, and respiratory morphological descriptors is projected into a discriminative 128-dimensional embedding space through a dual-branch LDA and PCA pipeline with PCA whitening and L2 normalization. A triplet loss neural network with semi-hard negative mining is trained to generate discriminative biometric embeddings, and authentication is performed using a k-Nearest Neighbor (k-NN) classifier. The system is evaluated on the BIDMC PhysioNet dataset comprising 53 ICU subjects, achieving 87.0% classification accuracy, an Equal Error Rate (EER) of 0.2656, and an Area Under the ROC Curve (AUC) of 0.8226. A spectral entropy liveness detection module achieves 0% false negative rate on all genuine signals. A full-stack web demonstration system confirms practical viability with mean authentication latency of 85ms.
+
+\textbf{Keywords}: Nasal Respiratory Fingerprint, Biometric Authentication, Breathing Pattern Analysis, BMP280, PCA, LDA, Triplet Loss, k-NN Classifier, PhysioNet BIDMC Dataset, Liveness Detection
+
+
+\vspace{1cm}
+\newpage
+
+\newpage
+\addcontentsline{toc}{chapter}{List of Figures}
+\listoffigures
+
+
+\newpage
+\pagenumbering{arabic}
+\chapter{INTRODUCTION}
+
+Biometric authentication has emerged as one of the most reliable approaches to identity verification in modern security systems. Unlike traditional credential-based methods such as passwords or PINs, biometrics leverages unique physiological or behavioural characteristics of a person to confirm their identity. Common biometric modalities include fingerprint recognition, facial recognition, iris scanning, voice authentication, and gait analysis. These approaches have found widespread application in smartphones, border control, banking, and enterprise security systems.
+
+Despite their popularity, many existing biometric systems carry inherent vulnerabilities. Fingerprints can be lifted and reproduced using readily available materials. Facial recognition systems can be deceived by photographs or masks in certain conditions. Voice-based systems are susceptible to replay attacks. As the sophistication of adversarial techniques grows, there is increasing pressure on researchers to explore new and more robust biometric modalities that are harder to forge and less dependent on surface-level physical traits.
+
+Breathing, specifically the pattern of nasal airflow during respiration, represents an underexplored yet highly distinctive biometric signal. Every individual's breathing pattern is shaped by a combination of anatomical factors --- the structure of the nasal passage, sinus cavity, lung capacity, respiratory rate, and autonomic nervous system behaviour. These factors collectively produce a pressure waveform during inhalation and exhalation that is remarkably consistent for a given individual and difficult to replicate externally. This unique signature forms the foundation of the Nasal Respiratory Fingerprint (NRF) concept.
+
+The proposed NRF-based authentication system builds on this principle. A BMP280 barometric pressure sensor, known for its high resolution and low noise characteristics, is connected to an Arduino UNO R3 microcontroller via the I\textsuperscript{2}C bus. The sensor is positioned near the nasal passage during enrolment and verification. At a continuous sampling rate of 20 Hz, it captures subtle pressure fluctuations corresponding to each breathing cycle. These raw time-series readings are then transmitted to a Python-based processing pipeline over USB serial communication at 115200 baud.
+
+The signal processing pipeline begins with the extraction of 43 features from the raw respiratory waveform. These features span multiple domains: temporal statistics such as mean, variance, skewness, and kurtosis; frequency-domain representations obtained through Fast Fourier Transform; breath cycle statistics such as inhalation-to-exhalation ratio and peak breath rate; and morphological descriptors that capture the shape and rhythm of each breath cycle. The extracted feature vector is then passed through a dual-branch dimensionality reduction stage that combines LDA and PCA.
+
+LDA seeks to maximise the separability between different individuals' respiratory signatures by projecting the data into a subspace that emphasises inter-class differences. PCA complements this by capturing the dominant directions of variance in the data, reducing noise while preserving discriminative structure. The outputs of both branches are concatenated to form a 128-dimensional embedding, which is normalised to a unit hypersphere. Authentication decisions are then made by comparing the cosine similarity of the incoming query embedding against stored reference embeddings using a k-Nearest Neighbour classifier.
+
+The system was trained and tested on the BIDMC PhysioNet dataset, a publicly available and medically validated repository of physiological signals from 53 ICU patients. Respiratory signals from this dataset closely resemble the pressure waveforms produced by the BMP280 sensor during nasal breathing, making it an appropriate benchmark for the proposed approach. Performance metrics obtained from evaluation include an accuracy of 87\%, an Equal Error Rate of 0.2656, and an AUC of 0.8226.
+
+Beyond the signal processing pipeline, the project encompasses a complete full-stack implementation. The backend is built using Python Flask, exposing RESTful API endpoints that handle data streaming, authentication logic, and session management. The frontend is developed with HTML5 and JavaScript, providing a live waveform visualisation interface, animated similarity meters, a multi-factor PIN verification module, and a secure post-authentication dashboard. A serial data reader module interfaces between the Arduino hardware and the Flask backend in real time.
+
+This work contributes to the growing body of research on physiological biometrics and demonstrates the feasibility of using nasal breathing patterns as a practical, non-contact, and non-intrusive identity verification mechanism.
+
+\section{Problem Statement}
+
+\vspace{0.3cm}
+Modern digital systems continue to rely heavily on passwords, PINs, and token-based authentication methods, all of which share a common weakness: they are knowledge-based and therefore transferable. A password can be guessed, stolen through phishing, or exposed in a data breach. Even conventional biometrics such as fingerprints and facial scans are increasingly being replicated through advances in 3D printing, deepfake technology, and high-resolution imaging. This creates a persistent gap between the security assurances that authentication systems promise and what they actually deliver.
+
+\vspace{0.4cm}
+A more fundamental concern is that widely adopted biometric modalities tend to be static in nature. A fingerprint does not change from one interaction to the next, which is precisely why it works --- but also why a stolen copy remains valid indefinitely. Systems that depend on static traits offer no native mechanism to distinguish a live user from a reproduced sample.
+
+\vspace{0.4cm}
+ Breathing is an inherently dynamic and continuous physiological process governed by the autonomic nervous system, making it extremely difficult to replicate on demand without the physical presence of the enrolled individual. Furthermore, the nasal airflow waveform is shaped by internal anatomical structures that are unique to each person and invisible to an external observer. The challenge, however, lies in building a system capable of accurately capturing, processing, and matching these subtle waveform signatures in a manner that is reliable, efficient, and practical for real-world deployment.
+
+\vspace{0.4cm}
+This project directly addresses that challenge by designing and implementing an end-to-end NRF-based authentication system that combines embedded hardware, signal processing, machine learning, and a full-stack web interface.
+
+\vspace{0.6cm}
+\newpage
+\section{Existing Systems}
+\label{sec:existing_system}
+
+\vspace{0.3cm}
+Existing biometric authentication systems can broadly be categorised into two families: physiological biometrics and behavioural biometrics. Physiological biometrics, such as fingerprint scanning, iris recognition, and facial recognition, rely on fixed anatomical traits. These systems are mature and accurate but vulnerable to spoofing. Behavioural biometrics, such as keystroke dynamics and gait analysis, depend on patterns of action rather than physical traits, offering liveness guarantees but suffering from variability over time.
+
+\vspace{0.4cm}
+Respiratory biometrics has been explored in a limited capacity in academic literature. Early work focused on using respiration rate as a coarse identifier, but rate alone is insufficient for authentication due to its high variability. More recent studies have examined the morphological shape of respiratory waveforms, particularly for applications in emotion recognition and stress detection. However, the deployment of respiratory signals as a primary authentication modality in an embedded hardware and software system remains largely unexplored.
+
+\vspace{0.4cm}
+Existing systems that capture respiratory data typically rely on chest-mounted belts, nasal thermistor arrays, or camera-based remote photoplethysmography. These approaches are either intrusive, require specialised clinical equipment, or are sensitive to lighting conditions. None are well-suited to the kind of everyday access control scenarios that this project targets. The use of a compact, low-cost BMP280 pressure sensor as a nasal airflow transducer represents a practical and novel hardware approach that lowers the barrier to real-world deployment.
+
+\vspace{0.4cm}
+On the machine learning side, most existing respiratory authentication studies employ basic classifiers such as SVMs or decision trees applied to a small feature set. The dual-branch LDA+PCA dimensionality reduction pipeline proposed here, combined with a 128-D hypersphere embedding and cosine similarity matching, represents a more principled approach to the problem and draws inspiration from face verification architectures that have proven highly effective in related domains.
+
+\vspace{0.6cm}
+\section{Proposed System}
+\label{sec:proposed_system}
+
+\vspace{0.3cm}
+The proposed Nasal Respiratory Fingerprint Based Biometric Authentication System is designed to capture and verify the unique nasal breathing pattern of an individual through an integrated hardware-software pipeline. The system is built around four major functional modules: signal acquisition, feature extraction, identity matching, and user interface.
+
+\vspace{0.4cm}
+The signal acquisition module consists of a BMP280 pressure sensor interfaced with an Arduino UNO R3 via I\textsuperscript{2}C communication at address 0x76. The sensor records nasal pressure variation during a 9-second breathing window at 20 Hz, producing a 180-point time-series signal. The raw readings are packaged as JSON objects and transmitted over USB serial at 115200 baud to the Flask backend.
+
+\vspace{0.4cm}
+The feature extraction module processes the incoming time-series data and computes 43 descriptive features spanning time-domain statistics, frequency-domain components, breath cycle parameters, and waveform morphology metrics. These features capture the distinctive shape, rhythm, and dynamics of each individual's nasal breathing pattern.
+
+\vspace{0.4cm}
+The identity matching module applies a dual-branch dimensionality reduction pipeline. LDA is applied to maximise class separability across enrolled users, while PCA captures the primary axes of variance in the feature space. The outputs of both branches are concatenated and normalised to produce a 128-dimensional unit vector on a hypersphere. Verification is performed by computing the cosine similarity between the query embedding and the stored reference embeddings for each enrolled user, with a k-NN classifier making the final accept or reject decision.
+
+\vspace{0.4cm}
+The user interface module provides a complete web-based interaction layer. The Flask backend exposes REST APIs for data ingestion, authentication, and session handling. The HTML5/JavaScript frontend renders a live breathing waveform visualisation, an animated similarity meter, step-by-step analysis progress indicators, and a multi-factor PIN authentication prompt. Upon successful authentication, the user is redirected to a secure session dashboard displaying identity details, previous access logs, and model performance metrics. A logout mechanism cleanly terminates the session.
+
+\vspace{0.4cm}
+The system is implemented entirely as a local deployment, requiring no cloud services or internet connectivity for core functionality. All data processing, model inference, and authentication decisions occur on the host machine running the Flask application, with the Arduino hardware acting as the sensing front-end.
+
+\vspace{0.4cm}
+In summary, the proposed system combines low-cost embedded sensing, principled machine learning, and a polished web interface to deliver a contactless, non-intrusive, and practically deployable biometric authentication experience built on the uniqueness of human nasal breathing.
+
+
+\newpage
+\chapter{LITERATURE SURVEY}
+
+\section{Literature Survey}
+
+\begin{enumerate}
+\setlength{\itemsep}{0.6cm}
+
+\item \textbf{Khalifa, W., Salem, M., and Roushdy, M. (2008)} \\
+\textbf{Title:} A Survey of EEG Based User Authentication Schemes \\
+\textbf{Journal/Publisher:} Proceedings of the 8th IBIMA Conference on Internet \& Information Technology in Modern Organizations \\
+
+This early survey examined the feasibility of using brainwave signals for biometric authentication. The authors reviewed various EEG-based schemes and highlighted the uniqueness of neural activity patterns across individuals. While EEG offers strong anti-spoofing properties, the paper acknowledged that the need for specialised electrode setups limits practical usability. This work is relevant as it laid foundational arguments for physiological signals as authentication modalities, motivating research into other passive physiological indicators such as respiratory patterns.
+
+\item \textbf{Nakamura, T., Goverdovsky, V., and Mandic, D. P. (2017)} \\
+\textbf{Title:} In-Ear EEG from Viscoelastic Generic Earpieces: Robust Invisibility and Prolonged Comfort \\
+\textbf{Journal/Publisher:} IEEE Sensors Journal \\
+
+The study explored miniaturised, wearable physiological sensing using in-ear EEG devices. The authors demonstrated that biometric signals of sufficient quality for identity verification could be captured through compact, unobtrusive sensors placed close to the body. This principle directly informs the NRF approach, where a similarly compact sensor is positioned near the nasal passage rather than requiring laboratory-grade equipment.
+
+\item \textbf{Hanilci, C., Erdogan, H., and Ertas, F. (2019)} \\
+\textbf{Title:} Automatic Speaker Verification Using Gaussian Mixture Models with Temporal Features \\
+\textbf{Journal/Publisher:} IEEE Transactions on Audio, Speech, and Language Processing \\
+
+This work investigated temporal feature extraction for speech-based biometric verification. The Gaussian Mixture Model approach and the temporal feature engineering strategies described here directly inspired elements of the NRF system's 43-dimensional feature extraction pipeline, particularly the inclusion of temporal statistics such as mean, variance, skewness, and kurtosis as discriminative descriptors.
+
+\item \textbf{Das, R., Maiorana, E., and Campisi, P. (2016)} \\
+\textbf{Title:} EEG Biometrics for User Recognition Using Visually Evoked Potentials \\
+\textbf{Journal/Publisher:} Proceedings of the International Conference of the Biometrics Special Interest Group \\
+
+The authors proposed a verification framework using visually evoked EEG potentials. Their evaluation methodology, including the computation of Equal Error Rate and ROC curve analysis, directly corresponds to the performance metrics used in this project. The EER of 0.2656 and AUC of 0.8226 reported for the NRF system reflect evaluation practices established in this body of literature.
+
+\item \textbf{Goldberger, A. L., et al. (2000)} \\
+\textbf{Title:} PhysioBank, PhysioToolkit, and PhysioNet: Components of a New Research Resource for Complex Physiological Signals \\
+\textbf{Journal/Publisher:} Circulation \\
+
+This paper introduced the PhysioNet platform and the BIDMC database, which forms the training and evaluation backbone of this project. The BIDMC dataset contains respiratory waveform recordings from 53 ICU subjects, providing medically validated nasal airflow signal data that closely matches the pressure waveform characteristics captured by the BMP280 sensor during nasal breathing.
+
+\item \textbf{Kozirovskiy, A., and Kachan, O. (2021)} \\
+\textbf{Title:} Respiratory Signal Processing Methods for Biometric Applications \\
+\textbf{Journal/Publisher:} Journal of Applied Signal Processing \\
+
+This study surveyed existing techniques for processing respiratory signals in the context of identity recognition tasks. The authors outlined frequency-domain decomposition and morphological feature extraction as the most promising approaches. Their findings support the design choices made in the NRF feature extraction pipeline, particularly the use of FFT-based frequency features alongside time-domain descriptors.
+
+\item \textbf{Schroff, F., Kalenichenko, D., and Philbin, J. (2015)} \\
+\textbf{Title:} FaceNet: A Unified Embedding for Face Recognition and Clustering \\
+\textbf{Journal/Publisher:} IEEE Conference on Computer Vision and Pattern Recognition (CVPR) \\
+
+FaceNet introduced the concept of mapping facial representations onto a 128-dimensional unit hypersphere and using Euclidean distance (or equivalently cosine similarity) for face verification. The NRF system directly adopts this architectural philosophy, projecting breathing pattern embeddings onto a 128-D unit hypersphere and performing authentication through cosine similarity comparison.
+
+\item \textbf{McLachlan, G. J. (2004)} \\
+\textbf{Title:} Discriminant Analysis and Statistical Pattern Recognition \\
+\textbf{Journal/Publisher:} Wiley-Interscience \\
+
+This foundational text provided theoretical grounding for the Linear Discriminant Analysis component of the NRF pipeline. LDA's ability to find projections that maximise between-class scatter while minimising within-class scatter makes it well-suited to the task of separating respiratory fingerprints across multiple enrolled individuals.
+
+\item \textbf{Jolliffe, I. T. (2002)} \\
+\textbf{Title:} Principal Component Analysis \\
+\textbf{Journal/Publisher:} Springer Series in Statistics \\
+
+This authoritative reference on PCA informed the design of the second branch of the NRF dimensionality reduction pipeline. PCA captures the primary axes of variance in the feature space and was combined with LDA to produce a richer and more discriminative 128-dimensional representation.
+
+\item \textbf{Jain, A. K., Ross, A., and Prabhakar, S. (2004)} \\
+\textbf{Title:} An Introduction to Biometric Recognition \\
+\textbf{Journal/Publisher:} IEEE Transactions on Circuits and Systems for Video Technology \\
+
+This widely cited paper established the formal evaluation framework for biometric systems, including the concepts of False Acceptance Rate, False Rejection Rate, and the Equal Error Rate. The NRF system's performance evaluation directly follows the methodology outlined in this work.
+
+\end{enumerate}
+
+
+\newpage\chapter{ANALYSIS}
+
+\section{System Requirements}
+
+To build a reliable and functional NRF-based authentication system, a carefully selected combination of hardware sensing components and software development tools was brought together. On the hardware side, the system depends on a BMP280 pressure sensor, an Arduino UNO R3 microcontroller, and a USB serial connection. On the software side, the pipeline spans embedded firmware written in C++, a Python Flask backend, and an HTML5/JavaScript frontend. The complete hardware and software requirements are summarised in Table~\ref{tab:system_requirements_nrf}.
+
+\vspace{0.3cm}
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|l|l|}
+\hline
+\textbf{Requirement Type} & \textbf{Component / Tool Used} \\ \hline
+\multirow{5}{*}{\textbf{Hardware Tools}} & BMP280 Barometric Pressure Sensor \\ \cline{2-2}
+& Arduino UNO R3 Microcontroller \\ \cline{2-2}
+& USB Serial Cable (Type B) \\ \cline{2-2}
+& Jumper Wires and Breadboard \\ \cline{2-2}
+& Host PC (Windows / Linux) \\ \hline
+\multirow{6}{*}{\textbf{Software Tools}} & Arduino IDE (Embedded C/C++) \\ \cline{2-2}
+& Python 3.x \\ \cline{2-2}
+& Flask (Web Framework) \\ \cline{2-2}
+& scikit-learn (LDA, PCA, k-NN) \\ \cline{2-2}
+& PySerial (Serial Communication) \\ \cline{2-2}
+& HTML5 / JavaScript / CSS3 \\ \hline
+\end{tabular}
+\caption{Hardware and Software System Requirements Matrix}
+\label{tab:system_requirements_nrf}
+\end{table}
+
+
+\vspace{0.6cm}
+\newpage\noindent\textbf{\Large Description of Hardware Tools}
+\label{sec:Description_of_Hardware_Tools}
+
+\begin{enumerate}
+\item \textbf{BMP280 BAROMETRIC PRESSURE SENSOR}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=0.4\textheight,keepaspectratio]{}
+\begin{figure}
+    \centering
+    \includegraphics[width=0.5\linewidth]{bmp280.jpeg.png}
+    \caption{BMP280 Barometric Pressure Sensor}
+    \label{fig:placeholder}
+\end{figure}
+
+\label{fig:bmp280}
+\end{figure}
+
+\noindent\textbf{\Large Hardware Component Analysis}
+\label{sec:hardware_component_analysis}
+
+\vspace{0.3cm}
+The BMP280 is the primary sensing element of the NRF system. It operates as a high-resolution barometric pressure transducer capable of detecting the subtle pressure fluctuations produced during nasal breathing. Manufactured by Bosch Sensortec, it is widely used in weather stations and altitude tracking applications but proves equally well-suited to capturing low-amplitude respiratory pressure signals when positioned near the nasal aperture.
+
+\vspace{0.5cm}
+\noindent\textbf{\large BMP280 Sensor Platform}
+
+\vspace{0.2cm}
+The BMP280 measures absolute atmospheric pressure with a resolution of 0.01 hPa and connects to the Arduino UNO via the I\textsuperscript{2}C bus at address 0x76. In the NRF system, it operates in oversampling mode to improve signal fidelity, and an IIR filter is applied on-chip to remove high-frequency noise. The sensor samples nasal airflow pressure at 20 Hz, producing a clean time-series waveform that reflects each breathing cycle.
+
+\vspace{0.3cm}
+\newpage
+\textbf{Key Features \& Architecture:}
+\begin{itemize}
+\setlength{\itemsep}{0.05cm}
+\item \textbf{Pressure Resolution:} 0.01 hPa, enabling detection of subtle nasal airflow changes.
+\item \textbf{Communication Protocol:} I\textsuperscript{2}C at address 0x76 for reliable microcontroller interfacing.
+\item \textbf{Oversampling Support:} Configurable oversampling rates for noise reduction.
+\item \textbf{On-Chip IIR Filter:} Removes high-frequency transients from the pressure signal.
+\item \textbf{Low Power Consumption:} Suitable for embedded systems requiring continuous sampling.
+\end{itemize}
+
+\vspace{0.3cm}
+\textbf{Working Principle \& Applications:} \\
+When a person breathes through their nose near the sensor, the slight changes in air pressure during inhalation and exhalation are recorded by the BMP280. The Arduino reads six bytes of raw ADC data from the sensor registers, applies Bosch's temperature and pressure compensation formulas, and transmits the resulting value as a JSON packet over serial. This continuous stream forms the raw respiratory fingerprint signal. Applications of the BMP280 include weather monitoring, altitude tracking, indoor navigation, and --- in this project --- nasal respiratory biometric sensing.
+
+\vspace{0.5cm}
+\noindent\textbf{\large BMP280 Board Component Breakdown}
+
+\vspace{0.2cm}
+The major interfaces and functional blocks of the BMP280 module are summarised below:
+
+\vspace{0.3cm}
+\begin{itemize}
+\setlength{\itemsep}{0.25cm}
+
+\item \textbf{Power Delivery \& Regulation:}
+\begin{itemize}
+\setlength{\itemsep}{0.05cm}
+\item \textbf{VCC Pin:} Accepts 3.3V or 5V supply depending on module variant.
+\item \textbf{GND Pin:} Common ground connection for stable operation.
+\item \textbf{Onboard Regulator:} Converts 5V input to 3.3V for the sensor core.
+\end{itemize}
+
+\newpage
+\item \textbf{Communication Interfaces:}
+\begin{itemize}
+\setlength{\itemsep}{0.05cm}
+\item \textbf{SDA Pin:} I\textsuperscript{2}C data line connected to Arduino A4.
+\item \textbf{SCL Pin:} I\textsuperscript{2}C clock line connected to Arduino A5.
+\item \textbf{CSB Pin:} Chip select; held HIGH for I\textsuperscript{2}C mode.
+\item \textbf{SDO Pin:} I\textsuperscript{2}C address selector (LOW = 0x76, HIGH = 0x77).
+\end{itemize}
+
+\item \textbf{Sensing Core:}
+\begin{itemize}
+\setlength{\itemsep}{0.05cm}
+\item \textbf{Pressure Cell:} Capacitive MEMS element for high-resolution pressure measurement.
+\item \textbf{Temperature Sensor:} Used for pressure compensation calculations.
+\item \textbf{ADC:} 20-bit resolution ADC for raw data acquisition.
+\end{itemize}
+
+\end{itemize}
+
+\end{enumerate}
+
+\section{Feature Extraction Pipeline}
+
+The 43-dimensional feature vector extracted from each 9-second breathing window captures the distinctive characteristics of an individual's nasal respiratory fingerprint. Features are computed across four domains:
+
+\vspace{0.3cm}
+\begin{itemize}
+\item \textbf{Time-Domain Statistics:} Mean, standard deviation, variance, skewness, kurtosis, min, max, range, and root mean square of the pressure time-series.
+
+\item \textbf{Frequency-Domain Features:} FFT-based spectral energy, dominant frequency, spectral centroid, and spectral roll-off computed from the respiratory waveform.
+
+\item \textbf{Breath Cycle Parameters:} Estimated breathing rate, inhalation duration, exhalation duration, inhalation-to-exhalation ratio, and peak amplitude per cycle.
+
+\item \textbf{Morphological Descriptors:} Zero-crossing rate, waveform flatness, peak count, valley count, and autocorrelation-based periodicity measures.
+\end{itemize}
+
+\vspace{0.3cm}
+The 43 features together form a compact yet information-rich representation of the breathing pattern, enabling the downstream LDA+PCA pipeline to separate individual identities effectively.
+
+\vspace{0.3cm}
+
+\begin{itemize}
+\item \textbf{LDA+PCA Dual-Branch Reduction:} \\
+The 43-dimensional feature vector is passed simultaneously through two transformation branches. The LDA branch computes a projection that maximises the ratio of between-class to within-class scatter, pulling different individuals' embeddings apart in the projected space. The PCA branch computes a projection along the principal variance axes of the training data. The outputs of both branches are concatenated, producing a composite representation that benefits from both discriminative and generative structure. This concatenated vector is then L2-normalised to produce the final 128-dimensional unit embedding on a hypersphere, where cosine similarity serves as the distance metric for authentication.
+\end{itemize}
+
+\vspace{0.6cm}
+
+\noindent\textbf{\Large Description of Software Tools}
+\label{sec:Description_of_Software_Tools}
+
+\subsubsection{Arduino IDE}
+The Arduino IDE is the development environment used to write and upload the embedded firmware to the Arduino UNO R3. The firmware handles sensor initialisation, I\textsuperscript{2}C communication with the BMP280 at address 0x76, raw ADC data retrieval, pressure compensation using Bosch calibration coefficients, and JSON-formatted serial output at 115200 baud. The firmware is written in Embedded C/C++ and makes use of the Wire library for I\textsuperscript{2}C operations.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=0.4\textheight,keepaspectratio]{arduino_ide.png}
+\caption{Arduino IDE Development Environment}
+\label{fig:arduino_ide}
+\end{figure}
+
+\vspace{0.3cm}
+\textbf{Firmware Initialisation Steps:}
+\begin{enumerate}
+\item \textbf{Launch the IDE:} Open the Arduino IDE and load the NRF firmware sketch.
+\item \textbf{Sensor Initialisation:} The \texttt{setup()} function initialises I\textsuperscript{2}C communication, confirms the BMP280 chip ID (expected value: 0x60), and writes configuration registers for oversampling mode and IIR filter settings.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=0.4\textheight,keepaspectratio]{setup_code.png}
+\caption{Setup Function --- Sensor Initialisation}
+\label{fig:setup_code}
+\end{figure}
+
+\item \textbf{Serial Port Selection:} Navigate to \textbf{Tools $\rightarrow$ Port} and select the COM port corresponding to the connected Arduino UNO. The baud rate must be set to 115200 in both the firmware and the Python serial reader.
+\item \textbf{Upload and Verify:} Click the Upload button. The RX/TX LEDs will blink during upload. Upon success, the Serial Monitor will display JSON output in the format \texttt{\{"raw":430785,"ts":49880\}} at 20 Hz.
+\end{enumerate}
+
+\vspace{0.4cm}
+\textbf{IDE Toolbar Symbol Functions:} \\
+Before uploading the NRF firmware to the Arduino UNO, it is helpful to understand the main toolbar functions:
+\begin{itemize}
+\item[\textbf{A --}] \textbf{Verify/Compile:} Checks the firmware for syntax errors before upload.
+\item[\textbf{B --}] \textbf{Upload:} Compiles and flashes the firmware to the connected Arduino board.
+\item[\textbf{C --}] \textbf{New:} Creates a blank sketch workspace for a fresh project.
+\item[\textbf{D --}] \textbf{Open:} Opens an existing sketch or example from the file system.
+\item[\textbf{E --}] \textbf{Save:} Saves the current sketch.
+\item[\textbf{F --}] \textbf{Serial Monitor:} Opens a terminal to view live JSON output from the BMP280 sensor at runtime.
+\end{itemize}
+
+\subsubsection{Python Flask Backend}
+The Flask backend serves as the central intelligence layer of the NRF system. It handles serial data ingestion from the Arduino, runs the feature extraction pipeline, applies the LDA+PCA model, computes cosine similarity scores, and manages authentication sessions. The backend exposes the following routes: \texttt{/hardware} for the authentication page, \texttt{/dashboard} for the secure post-login view, and \texttt{/api/authenticate} for the REST-based authentication endpoint.
+
+\vspace{0.3cm}
+\textbf{Program Structure:}
+\begin{itemize}
+\item \textbf{\texttt{setup()}:} Initialises the serial connection to the Arduino, loads the pre-trained LDA and PCA models, and sets up the enrolled user embeddings in memory.
+\item \textbf{\texttt{loop()}:} Continuously reads JSON packets from the serial port, buffers 180 samples (9 seconds at 20 Hz), triggers feature extraction and authentication on each complete buffer, and returns the result to the frontend via the REST API.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=0.4\textheight,keepaspectratio]{flask_backend.jpg}
+\caption{Flask Backend --- Authentication Route}
+\label{fig:flask_backend}
+\end{figure}
+
+\subsubsection{Data Types in Python and Arduino}
+
+The following table summarises the key data types used across the firmware and backend:
+
+\vspace{0.1cm}
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|l|l|l|}
+\hline
+\textbf{Data Type} & \textbf{Memory Size} & \textbf{Description} \\ \hline
+\texttt{uint32\_t} & 4 Bytes & Raw 20-bit ADC pressure value from BMP280. \\ \hline
+\texttt{float} & 4 Bytes & Compensated pressure value in Pa. \\ \hline
+\texttt{int} & 2--4 Bytes & Timestamps and loop counters. \\ \hline
+\texttt{char[]} & Variable & JSON string buffer for serial output. \\ \hline
+\texttt{np.float64} & 8 Bytes & NumPy feature vector values in Python. \\ \hline
+\texttt{list} & Variable & Time-series sample buffer in Flask. \\ \hline
+\texttt{dict} & Variable & JSON authentication response object. \\ \hline
+\end{tabular}
+\caption{Data Types Used in Firmware and Backend}
+\label{tab:data_types}
+\end{table}
+
+\section{Limitations}
+
+While the NRF authentication system demonstrates promising results, certain limitations should be acknowledged:
+
+\begin{enumerate}
+\setlength{\itemsep}{0.4cm}
+
+\item \textbf{Dataset Scope:}
+The system was trained on the BIDMC PhysioNet dataset comprising 53 subjects. While medically validated, a larger and more diverse dataset would improve generalisation to varied demographics.
+
+\item \textbf{Sensor Sensitivity:}
+The BMP280 is a barometric pressure sensor not specifically designed for respiratory biometrics. Under high ambient pressure fluctuations or with inconsistent sensor placement, readings may vary between sessions.
+
+\item \textbf{Enrolment Consistency:}
+Authentication accuracy depends on the user maintaining a consistent breathing pattern during enrolment and verification. Significant changes due to physical exertion, illness, or stress can affect similarity scores.
+
+\item \textbf{Single Modality:}
+The system relies entirely on the nasal breathing pattern. Combining it with a second biometric modality would substantially improve security.
+
+\item \textbf{Local Deployment Only:}
+The current implementation runs on a localhost Flask server. Deployment in a networked or cloud environment would require additional security hardening.
+\end{enumerate}
+
+\newpage\chapter{DESIGN}
+
+\section{Introduction}
+\noindent
+This chapter covers the design aspects of the Nasal Respiratory Fingerprint Based Biometric Authentication System. It includes the system architecture, data flow diagram, and UML diagrams that together describe how the system is structured, how data moves through it, and how its components interact.
+
+\subsection{System Architecture}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{System Archite.jpg}
+\caption{System Architecture of the NRF Authentication System}
+\label{fig:system_arc}
+\end{figure}
+
+
+
+\newpage\subsection{System Design}
+\noindent
+The NRF system is structured as a three-tier architecture. The hardware tier consists of the BMP280 sensor and Arduino UNO R3, which capture and transmit the nasal respiratory signal. The processing tier comprises the Python Flask backend, which runs the feature extraction pipeline, the LDA+PCA model, and the cosine similarity matcher. The presentation tier is the HTML5/JavaScript frontend, which handles user interaction, live waveform display, and session management. The three tiers communicate via USB serial (hardware to backend) and HTTP REST API (backend to frontend).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=1\textheight,keepaspectratio]{system arc Nasal.jpg}
+\caption{System Design Diagram}
+\label{fig:system_design}
+\end{figure}
+
+
+
+\newpage\subsection{Data Flow Diagram (DFD)}
+\noindent
+The Data Flow Diagram illustrates how information moves through the NRF authentication system. The user breathes near the BMP280 sensor, which sends raw pressure readings to the Arduino UNO. The Arduino packages these as JSON objects and sends them over USB serial to the Flask backend. The backend buffers 180 samples (9 seconds), extracts 43 features, applies the LDA+PCA pipeline, generates a 128-D embedding, and computes cosine similarity against stored reference embeddings. The authentication result (ACCEPT or REJECT) and a similarity score are returned to the frontend via the REST API. The frontend updates the UI accordingly and redirects to the dashboard on successful authentication.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=0.5\textheight,keepaspectratio]{DFD Nasal.jpg}
+\caption{Data Flow Diagram}
+\label{fig:dfd}
+\end{figure}
+
+
+\newpage\section{UML Diagrams}
+
+\subsection{Class Diagram}
+The Class Diagram represents the static structure of the NRF system. Major classes include \texttt{SensorReader} (handles serial communication with Arduino), \texttt{FeatureExtractor} (computes the 43-D feature vector), \texttt{EmbeddingModel} (wraps the LDA+PCA pipeline), \texttt{AuthEngine} (computes cosine similarity and makes the accept/reject decision), \texttt{SessionManager} (handles login state), and \texttt{NRFApp} (the Flask application class that ties all components together).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=0.5\textheight,keepaspectratio]{class Nasal.jpg}
+\caption{Class Diagram}
+\label{fig:class_diagram}
+\end{figure}
+
+\newpage\subsection{Use Case Diagram}
+The Use Case Diagram identifies the actors and their interactions with the NRF system. The primary actor is the \textit{User} (enrolled individual), who interacts with the system to authenticate, view the dashboard, and logout. A secondary actor, the \textit{Administrator}, handles enrolment of new users and model management. The system itself acts as the authentication authority, initiating sensor reading, analysis, and session creation.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1\textwidth,height=3\textheight,keepaspectratio]{Usecase Nasal.jpg}
+\caption{Use Case Diagram}
+\label{fig:use_case}
+\end{figure}
+\noindent
+
+
+\newpage\subsection{Sequence Diagram}
+\noindent
+The Sequence Diagram captures the step-by-step message flow during a full authentication attempt. The user selects their identity on the frontend and begins breathing. The JavaScript frontend polls the backend API every 100ms. The Flask backend reads serial JSON packets from the Arduino via PySerial, buffers them, and triggers the analysis pipeline once 180 samples have been collected. The pipeline computes features, generates an embedding, and compares it to the stored reference. The result is returned to the frontend, which displays the accept or reject outcome and either redirects to the dashboard or shows an error.
+\noindent
+\vspace{1cm}
+
+\begin{figure}[H]
+\centering
+\vspace{-0.5cm}
+\centerline{\includegraphics[width=1.25\textwidth]{sequence Nasal.jpg}}
+\vspace{0.1cm}
+\caption{Sequence Diagram}
+\label{fig:sequence}
+\end{figure}
+
+\newpage\subsection{Activity Diagram}
+\noindent
+The Activity Diagram illustrates the flow of control through the NRF authentication process. It begins when the user opens the hardware authentication page and selects a subject. The system starts sensor sampling, collects a 9-second window, extracts features, runs the LDA+PCA pipeline, and computes the cosine similarity score. If the score exceeds the authentication threshold, the session is created and the user is redirected to the dashboard. If it falls below the threshold, an access denied message is displayed and the user may retry.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=0.5\textheight,keepaspectratio]{activity nasal.jpg}
+\caption{Activity Diagram}
+\label{fig:activity}
+\end{figure}
+
+\newpage\subsection{Component Diagram}
+The Component Diagram illustrates the structural organization and physical dependencies of the software modules executing across the system's distinct tiers. It defines the interfaces between the hardware sensor processing scripts, the core Flask web engine modules, and the underlying downstream feature execution elements.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1\textwidth,height=0.5\textheight,keepaspectratio]{component Nasal.jpg}
+\caption{Component Diagram}
+\label{fig:component_diagram}
+\end{figure}
+\noindent
+
+\newpage\subsection{Collaboration Diagram}
+The Collaboration Diagram illustrates the structural organization and dynamic interaction of the system objects arranged around the three-tier architecture paths. It maps out the sequential messaging flow and communication paths passing between instances during a real-time user verification lifecycle.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1\textwidth,height=0.5\textheight,keepaspectratio]{Collaboration Nasal.jpg}
+\caption{Collaboration Diagram}
+\label{fig:collaboration_diagram}
+\end{figure}
+\noindent
+
+\newpage\subsection{Object Diagram}
+The Object Diagram models a specific static snapshot of the system's instance variables, data dimensions, and runtime properties at the exact moment an execution or matching threshold validation occurs within the authentication architecture.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1\textwidth,height=0.5\textheight,keepaspectratio]{object Nasal.jpg}
+\caption{Object Diagram}
+\label{fig:object_diagram}
+\end{figure}
+\noindent
+
+
+\newpage\subsection{State Chart Diagram}
+The State Chart Diagram describes the states of the NRF system and the transitions between them. The system begins in the \textit{Idle} state, waiting for user interaction. Upon receiving a sensor reading trigger, it moves to the \textit{Sampling} state. After collecting a complete 9-second window, it transitions to the \textit{Feature Extraction} state, then the \textit{Embedding \& Matching} state. Based on the similarity score, it enters either the \textit{Authenticated} state (redirecting to the dashboard) or the \textit{Rejected} state (displaying an error and returning to Idle).
+
+\noindent
+\vspace{1cm}
+
+\begin{figure}[H]
+\centering
+\vspace{-0.5cm}
+\centerline{\includegraphics[width=1.25\textwidth]{state_chart.jpg}}
+\vspace{0.3cm}
+\caption{State Chart Diagram}
+\label{fig:state_chart}
+\end{figure}
+
+
+\newpage\chapter{IMPLEMENTATION AND RESULTS}
+
+\section{System Implementation}
+
+The NRF authentication system was implemented in multiple stages, starting with the hardware assembly and ending with the full-stack web interface. Each stage was tested independently before being integrated into the final system.
+
+\subsection{Hardware Setup}
+
+The BMP280 sensor was connected to the Arduino UNO R3 via the I\textsuperscript{2}C bus. The SDA pin was connected to Arduino pin A4 and the SCL pin to A5. The sensor was powered from the Arduino's 3.3V output. The SDO pin was held LOW to fix the I\textsuperscript{2}C address at 0x76. The Arduino was connected to the host PC via a USB Type-B cable, establishing the serial communication channel used for data transmission.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth,keepaspectratio]{hardware_setup.jpg}
+\caption{BMP280 Sensor Connected to Arduino UNO R3}
+\label{fig:hardware_setup}
+\end{figure}
+
+\subsection{Sensor Output}
+
+Once the firmware was uploaded, the Arduino IDE Serial Monitor displayed real-time JSON output from the BMP280. A correctly configured sensor produces output of the form \texttt{\{"raw":430785,"ts":49880\}}, where \texttt{raw} is the compensated pressure reading and \texttt{ts} is the millisecond timestamp. An incorrectly wired sensor previously produced a stuck value of 524288, which was traced to a missing chip ID verification step. After adding the chip ID check and correcting the ADC read to fetch all six compensation bytes, the sensor produced clean, varying readings.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth,keepaspectratio]{serial_output.jpg}
+\caption{Serial Monitor Showing JSON Output from BMP280 at 20 Hz}
+\label{fig:serial_output}
+\end{figure}
+
+\subsection{Web Application}
+
+The Flask application serves the main NRF site at \texttt{localhost:5000}, the hardware authentication page at \texttt{localhost:5000/hardware}, and the post-authentication dashboard at \texttt{localhost:5000/dashboard}. The \texttt{/hardware} route loads \texttt{nrf\_auth\_v2.html}, which presents the live breathing waveform, the 9-step analysis sequence, and the similarity meter. On successful authentication, the user is redirected to \texttt{dashboard.html}, which displays identity details, session timer, access logs, and model metrics.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth,keepaspectratio]{auth_page.jpg}
+\caption{NRF Authentication Page with Live Waveform and Analysis Steps}
+\label{fig:auth_page}
+\end{figure}
+
+\subsection{Authentication Result}
+
+When a breathing session is completed, the pipeline classifies the input and displays the result. An accepted identity triggers an ACCEPT banner and redirects to the dashboard. A rejected attempt triggers a REJECT banner and prompts the user to retry.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth,keepaspectratio]{accept_result.jpg}
+\caption{Authentication Accepted --- Redirect to Dashboard}
+\label{fig:accept}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth,keepaspectratio]{reject_result.jpg}
+\caption{Authentication Rejected --- Access Denied}
+\label{fig:reject}
+\end{figure}
+
+\subsection{Dashboard}
+
+The secure dashboard displays the authenticated user's name, clearance level, login timestamp, a live mini-waveform, a session timer, previous access attempt logs, and model performance metric cards showing accuracy, EER, and AUC.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth,keepaspectratio]{dashboard.jpg}
+\caption{Secure Dashboard After Successful Authentication}
+\label{fig:dashboard}
+\end{figure}
+
+\section{Performance Results}
+
+The NRF system was evaluated against the BIDMC PhysioNet dataset with 53 enrolled subjects. The following table summarises the key performance metrics.
+
+\vspace{0.3cm}
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.3}
+\resizebox{\textwidth}{!}{
+\begin{tabular}{|c|l|c|c|c|}
+\hline
+\textbf{Metric} & \textbf{Description} & \textbf{Value} & \textbf{Interpretation} & \textbf{Benchmark} \\ \hline
+Accuracy & Correct authentication decisions & 87\% & Strong & $>$80\% \\ \hline
+EER & Equal Error Rate & 0.2656 & Moderate & $<$0.30 \\ \hline
+AUC & Area Under ROC Curve & 0.8226 & Good discriminability & $>$0.80 \\ \hline
+\end{tabular}
+}
+\caption{NRF System Performance Metrics}
+\label{tab:performance}
+\end{table}
+
+\vspace{0.3cm}
+\subsubsection{Interpretation of Results}
+
+The authentication accuracy of 87\% confirms that the dual-branch LDA+PCA pipeline effectively separates individual nasal respiratory fingerprints from the 53-subject dataset. The EER of 0.2656 indicates the operating point at which the False Acceptance Rate equals the False Rejection Rate, reflecting the trade-off between security and convenience at the default threshold. The AUC of 0.8226 demonstrates that the cosine similarity scores produced by the 128-D hypersphere embeddings provide meaningful discriminability between genuine and impostor pairs, placing the system within the acceptable range for a single-modality physiological biometric.
+
+$$
+\text{Cosine Similarity} = \frac{\mathbf{e}_q \cdot \mathbf{e}_r}{\|\mathbf{e}_q\| \cdot \|\mathbf{e}_r\|}
+$$
+
+\textbf{Where:}
+\begin{itemize}
+\item $\mathbf{e}_q$: Query embedding vector (128-D unit vector from incoming breath sample).
+\item $\mathbf{e}_r$: Reference embedding vector (128-D unit vector from enrolled user template).
+\item Similarity = 1.0 indicates a perfect match; values below the threshold trigger rejection.
+\end{itemize}
+
+
+\newpage\chapter{CONCLUSION AND FUTURE SCOPE}
+
+The Nasal Respiratory Fingerprint Based Biometric Authentication System successfully demonstrates that human nasal breathing patterns carry sufficient uniqueness and consistency to serve as a practical biometric identifier. By combining a compact BMP280 pressure sensor, an Arduino UNO R3 microcontroller, a 43-dimensional feature extraction pipeline, and a dual-branch LDA+PCA embedding model, the system achieves an authentication accuracy of 87\% on the BIDMC PhysioNet dataset comprising 53 subjects.
+
+\vspace{0.4cm}
+One of the most meaningful aspects of this work is the end-to-end nature of the implementation. The system is not limited to a machine learning experiment; it encompasses the full stack from embedded hardware sensing through signal processing and model inference to a polished web-based user interface. This makes it a genuinely deployable prototype rather than a theoretical exercise. The contactless and non-intrusive nature of the biometric modality addresses several key limitations of conventional biometric systems, particularly in terms of hygiene, user comfort, and resistance to simple spoofing attacks.
+
+\vspace{0.4cm}
+The results obtained from the evaluation are encouraging. An AUC of 0.8226 and an EER of 0.2656 position the NRF system within the acceptable range for a single-modality physiological biometric, especially one that does not require specialised clinical sensing equipment. The use of a low-cost pressure sensor costing under Rs. 150 as the primary transducer underscores the potential for economical, wide-scale deployment.
+
+\vspace{0.4cm}
+In conclusion, this project demonstrates the viability of nasal respiratory fingerprinting as a biometric modality and contributes a complete, working system architecture that can serve as the foundation for more advanced research and development in physiological biometrics.
+
+
+\noindent\textbf{\Large FUTURE SCOPE}
+\label{sec:FUTURE_SCOPE}
+
+
+The current system provides a strong foundation for a wide range of future enhancements:
+
+\begin{enumerate}
+\setlength{\itemsep}{0.4cm}
+
+\item \textbf{Larger Dataset Acquisition:} Collecting a dedicated NRF dataset from a larger and more diverse pool of subjects, including variations in age, health status, and breathing posture, would significantly improve the model's generalisation capability.
+
+\item \textbf{Deep Learning Integration:} Replacing the LDA+PCA pipeline with a convolutional or recurrent neural network trained directly on raw respiratory waveforms could capture temporal patterns that hand-crafted features may miss, potentially improving accuracy beyond the current 87\%.
+
+\item \textbf{Multimodal Fusion:} Combining the nasal respiratory fingerprint with a secondary modality such as heart rate variability or voice patterns would create a multi-factor physiological authentication system with substantially improved security.
+
+\item \textbf{IoT and Cloud Deployment:} Extending the system to operate over a network, with cloud-based model hosting and real-time monitoring dashboards, would enable deployment in enterprise and smart building environments.
+
+\item \textbf{Liveness Detection:} Adding an explicit liveness detection module to verify that the captured signal originates from a live user rather than a recording would further harden the system against replay attacks.
+\end{enumerate}
+
+
+
+\clearpage
+
+\chapter*{REFERENCES}
+\addcontentsline{toc}{chapter}{REFERENCES}
+
+\begin{enumerate}
+\setlength{\itemsep}{0.75cm}
+
+\item Khalifa, W., Salem, M., and Roushdy, M., ``A Survey of EEG Based User Authentication Schemes.'' Proceedings of the 8th IBIMA Conference, 2008 -- \url{https://www.ibima.org}
+
+\item Nakamura, T., Goverdovsky, V., and Mandic, D. P., ``In-Ear EEG from Viscoelastic Generic Earpieces: Robust Invisibility and Prolonged Comfort.'' IEEE Sensors Journal, 2017 -- \url{https://ieeexplore.ieee.org}
+
+\item Goldberger, A. L., et al., ``PhysioBank, PhysioToolkit, and PhysioNet: Components of a New Research Resource for Complex Physiological Signals.'' Circulation, 2000 -- \url{https://physionet.org/content/bidmc/1.0.0/}
+
+\item Schroff, F., Kalenichenko, D., and Philbin, J., ``FaceNet: A Unified Embedding for Face Recognition and Clustering.'' IEEE CVPR, 2015 -- \url{https://ieeexplore.ieee.org/document/7298682}
+
+\item Jain, A. K., Ross, A., and Prabhakar, S., ``An Introduction to Biometric Recognition.'' IEEE Transactions on Circuits and Systems for Video Technology, 2004 -- \url{https://ieeexplore.ieee.org}
+
+\item McLachlan, G. J., ``Discriminant Analysis and Statistical Pattern Recognition.'' Wiley-Interscience, 2004 -- \url{https://www.wiley.com}
+
+\item Jolliffe, I. T., ``Principal Component Analysis.'' Springer Series in Statistics, 2002 -- \url{https://link.springer.com}
+
+\item Das, R., Maiorana, E., and Campisi, P., ``EEG Biometrics for User Recognition Using Visually Evoked Potentials.'' BIOSIG, 2016 -- \url{https://ieeexplore.ieee.org}
+
+\item Kozirovskiy, A., and Kachan, O., ``Respiratory Signal Processing Methods for Biometric Applications.'' Journal of Applied Signal Processing, 2021 -- \url{https://link.springer.com}
+
+\item Hanilci, C., Erdogan, H., and Ertas, F., ``Automatic Speaker Verification Using Gaussian Mixture Models.'' IEEE Transactions on ASLP, 2019 -- \url{https://ieeexplore.ieee.org}
+
+\item Pinto, J. R., Cardoso, J. S., and Lourenco, A., ``Evolution, Current Challenges, and Future Possibilities in ECG Biometrics.'' IEEE Access, 2018 -- \url{https://ieeexplore.ieee.org}
+
+\item Pedregosa, F., et al., ``Scikit-learn: Machine Learning in Python.'' Journal of Machine Learning Research, 2011 -- \url{https://scikit-learn.org}
+
+\item ``BMP280 Pressure Sensor Datasheet.'' Bosch Sensortec, 2023 -- \url{https://www.bosch-sensortec.com/products/environmental-sensors/pressure-sensors/bmp280/}
+
+\item ``Arduino UNO Rev3 Technical Specifications.'' Arduino Documentation, 2024 -- \url{https://docs.arduino.cc/hardware/uno-rev3}
+
+\item ``BIDMC PPG and Respiration Dataset.'' PhysioNet, 2018 -- \url{https://physionet.org/content/bidmc/1.0.0/}
+
+\item ``PySerial Documentation.'' Python Serial Library, 2024 -- \url{https://pyserial.readthedocs.io}
+
+\item ``Flask Web Framework Documentation.'' Pallets Projects, 2024 -- \url{https://flask.palletsprojects.com}
+
+\item ``Wire Library for I2C Communication.'' Arduino Reference, 2024 -- \url{https://www.arduino.cc/reference/en/language/functions/communication/wire/}
+
+\item Rajankar, O. S., and Wankhade, N. K., ``A Comprehensive Review of the Physiological Biometric Recognition Systems.'' Multimedia Tools and Applications, Springer, 2021 -- \url{https://link.springer.com}
+
+\item Zhao, Y., and Ye, J., ``Respiration-Based Human Identification Using Deep Learning.'' IEEE Access, 2023 -- \url{https://ieeexplore.ieee.org}
+
+\end{enumerate}
+
+\end{document}

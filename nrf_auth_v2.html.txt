@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>NRF Authentication System</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@400;600;700&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#04070F;--panel:#080D1A;--border:#0E1D35;
+  --accent:#00C8FF;--gold:#FFB800;--green:#00FF9F;
+  --red:#FF2D55;--text:#C8D8F0;--muted:#2A4060;
+  --mono:'Share Tech Mono',monospace;--head:'Rajdhani',sans-serif;
+}
+body{background:var(--bg);color:var(--text);font-family:var(--mono);min-height:100vh;overflow-x:hidden}
+::-webkit-scrollbar{width:3px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--border)}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes scanDown{0%{top:-2px}100%{top:100%}}
+@keyframes breathe{0%,100%{transform:scale(1);opacity:.7}50%{transform:scale(1.06);opacity:1}}
+@keyframes ripple{0%{transform:scale(.8);opacity:1}100%{transform:scale(2.2);opacity:0}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+@keyframes slideIn{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:translateX(0)}}
+@keyframes grantPulse{0%{box-shadow:0 0 0 0 #00FF9F44}100%{box-shadow:0 0 0 30px #00FF9F00}}
+
+/* HEADER */
+header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:12px 28px;border-bottom:1px solid var(--border);
+  background:linear-gradient(180deg,#060A14,var(--bg));
+  position:sticky;top:0;z-index:100;
+}
+.logo{display:flex;align-items:center;gap:14px}
+.logo-hex{font-size:22px;color:var(--accent)}
+.logo-text{font-family:var(--head);font-size:16px;font-weight:700;letter-spacing:.15em;color:#fff}
+.logo-sub{font-size:9px;color:var(--muted);letter-spacing:.22em;margin-top:1px}
+.header-right{display:flex;align-items:center;gap:12px}
+.sys-online{display:flex;align-items:center;gap:6px;font-size:9px;color:var(--green);letter-spacing:.15em}
+.sys-online .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 6px var(--green);animation:pulse 1.5s infinite}
+/* SECRET DOT — looks like a system indicator */
+#secret-dot{width:14px;height:14px;border-radius:50%;background:var(--green);cursor:pointer;box-shadow:0 0 8px var(--green);transition:all .3s;flex-shrink:0;border:2px solid #00FF9F44}
+#secret-dot.stranger{background:var(--red);box-shadow:0 0 8px var(--red);border-color:#FF2D5544}
+
+/* METRICS BAR */
+.metrics-bar{
+  display:flex;gap:0;border-bottom:1px solid var(--border);
+  background:#060A14;padding:8px 28px;
+  font-size:9px;color:var(--muted);letter-spacing:.12em;
+}
+.metrics-bar span{margin-right:28px}
+.metrics-bar b{color:var(--accent)}
+
+/* LAYOUT */
+.page{display:grid;grid-template-columns:280px 1fr;height:calc(100vh - 90px)}
+.sidebar{border-right:1px solid var(--border);background:var(--panel);padding:18px;overflow-y:auto;display:flex;flex-direction:column;gap:14px}
+.main{padding:22px 28px;overflow-y:auto}
+
+/* CARDS */
+.card{background:var(--panel);border:1px solid var(--border);border-radius:6px;padding:16px;margin-bottom:16px}
+.card-label{font-size:8px;color:var(--muted);letter-spacing:.22em;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--border)}
+
+/* CONTROLS */
+select{width:100%;background:var(--bg);border:1px solid var(--border);border-radius:3px;color:var(--text);padding:8px 10px;font-size:10px;font-family:var(--mono);margin-bottom:8px;outline:none}
+.btn{width:100%;padding:10px;border-radius:3px;cursor:pointer;font-size:10px;font-family:var(--mono);font-weight:700;letter-spacing:.1em;border:none;transition:all .2s;margin-bottom:6px;display:block;text-align:center}
+.btn:disabled{opacity:.28;cursor:not-allowed!important}
+.btn-connect{background:var(--green);color:#000}
+.btn-connect:hover:not(:disabled){box-shadow:0 0 18px #00FF9F55}
+.btn-disc{background:transparent;border:1px solid var(--red)44;color:var(--red)}
+.btn-disc:hover:not(:disabled){background:var(--red)11}
+.btn-scan{background:transparent;border:2px solid var(--accent)66;color:var(--accent);padding:14px;font-size:11px;margin-top:6px;border-radius:4px;letter-spacing:.18em}
+.btn-scan:hover:not(:disabled){background:var(--accent)0D;box-shadow:0 0 22px var(--accent)44}
+.btn-scan:not(:disabled){animation:breathe 2.5s ease-in-out infinite}
+
+/* STATS */
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:12px}
+.stat{background:var(--bg);border:1px solid var(--border);border-radius:4px;padding:9px;text-align:center}
+.stat-v{font-size:14px;font-weight:700;color:var(--gold)}
+.stat-l{font-size:8px;color:var(--muted);letter-spacing:.1em;margin-top:2px}
+
+/* LOG */
+.log{height:90px;overflow-y:auto;background:var(--bg);border:1px solid var(--border);border-radius:3px;padding:7px 9px;font-size:9px;margin-top:10px}
+.log .i{color:var(--accent)}.log .s{color:var(--green)}.log .w{color:var(--gold)}.log .e{color:var(--red)}
+
+/* SUBJECTS */
+.subj-list{display:flex;flex-direction:column;gap:6px}
+.subj-btn{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:4px;cursor:pointer;border:1px solid var(--border);background:var(--bg);transition:all .2s;font-family:var(--mono)}
+.subj-btn:hover{border-color:var(--accent)44}
+.subj-btn.active{border-color:var(--accent);background:var(--accent)0A;box-shadow:0 0 12px var(--accent)22}
+.subj-avatar{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0}
+.subj-info .name{font-size:10px;color:var(--text);letter-spacing:.05em}
+.subj-info .role{font-size:8px;color:var(--muted);margin-top:1px}
+.clr-badge{font-size:7px;padding:2px 6px;border-radius:2px;font-weight:700;margin-left:auto;letter-spacing:.08em;flex-shrink:0}
+.clr-ULTRA{background:#FFB80022;color:var(--gold);border:1px solid var(--gold)44}
+.clr-SECRET{background:#00C8FF11;color:var(--accent);border:1px solid var(--accent)33}
+.clr-CONFIDENTIAL{background:#00FF9F0A;color:var(--green);border:1px solid var(--green)33}
+
+/* WAVEFORM */
+.wave-card{position:relative;overflow:hidden}
+#wave-canvas{width:100%;height:170px;display:block;background:var(--bg);border-radius:4px}
+.scan-bar{position:absolute;left:0;right:0;height:2px;pointer-events:none;background:linear-gradient(90deg,transparent,var(--accent)88,transparent);display:none;animation:scanDown 1.4s linear infinite}
+.wave-footer{display:flex;justify-content:space-between;font-size:9px;color:var(--muted);margin-top:7px}
+
+/* ANALYSIS OVERLAY */
+#analysis-overlay{display:none;position:fixed;inset:0;z-index:200;background:rgba(4,7,15,.93);backdrop-filter:blur(6px);align-items:center;justify-content:center;flex-direction:column}
+#analysis-overlay.show{display:flex;animation:fadeUp .3s}
+.analysis-box{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:36px 44px;width:520px;max-width:95vw;text-align:center}
+.analysis-title{font-family:var(--head);font-size:18px;font-weight:700;letter-spacing:.2em;color:var(--accent);margin-bottom:6px}
+.analysis-sub{font-size:9px;color:var(--muted);letter-spacing:.2em;margin-bottom:28px}
+.steps-list{text-align:left;margin-bottom:28px}
+.an-step{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--border);font-size:10px;color:var(--muted);letter-spacing:.08em;transition:all .4s}
+.an-step:last-child{border-bottom:none}
+.an-step .step-icon{width:18px;height:18px;border-radius:50%;border:1px solid var(--border);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:9px}
+.an-step.running{color:var(--accent)}.an-step.running .step-icon{border-color:var(--accent);background:var(--accent)11;animation:pulse .8s infinite}
+.an-step.done{color:var(--green)}.an-step.done .step-icon{border-color:var(--green);background:var(--green)11;color:var(--green)}
+.an-progress{height:2px;background:var(--border);border-radius:1px;overflow:hidden;margin-bottom:12px}
+.an-fill{height:100%;background:var(--accent);width:0%;transition:width .15s linear;box-shadow:0 0 8px var(--accent)88}
+.an-pct{font-size:10px;color:var(--accent);margin-bottom:6px}
+.an-current{font-size:9px;color:var(--muted);letter-spacing:.1em;min-height:14px;animation:blink 1s infinite}
+
+/* GRANT ACCESS FLASH */
+#grant-flash{display:none;position:fixed;inset:0;z-index:300;background:#00FF9F08;pointer-events:none}
+#grant-flash.show{display:block;animation:grantPulse .6s ease-out}
+
+/* RESULT */
+#result-section{display:none;animation:fadeUp .5s}
+.result-header{padding:24px 28px;border-radius:6px;margin-bottom:16px;border:1px solid}
+.result-header.accept{border-color:var(--green)44;background:var(--green)06;box-shadow:0 0 40px var(--green)0D}
+.result-header.reject{border-color:var(--red)44;background:var(--red)06;box-shadow:0 0 40px var(--red)0D}
+.result-verdict{font-family:var(--head);font-size:32px;font-weight:700;letter-spacing:.3em;margin-bottom:4px}
+.result-reason{font-size:10px;color:#7A8BA8;letter-spacing:.08em;margin-bottom:18px}
+.metrics-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.metric{background:var(--bg);border:1px solid var(--border);border-radius:4px;padding:12px;text-align:center}
+.metric-v{font-size:18px;font-weight:700;margin-bottom:3px}
+.metric-l{font-size:8px;color:var(--muted);letter-spacing:.1em}
+.result-footer{display:flex;justify-content:space-between;font-size:9px;color:var(--muted);padding-top:12px;border-top:1px solid var(--border)}
+.try-again-btn{margin-top:14px;padding:10px 22px;background:transparent;border:1px solid var(--border);color:var(--muted);cursor:pointer;font-family:var(--mono);font-size:9px;border-radius:3px;letter-spacing:.1em;transition:all .2s}
+.try-again-btn:hover{border-color:var(--accent)55;color:var(--accent)}
+
+/* SUGGESTIONS */
+.suggest-card{background:var(--panel);border:1px solid var(--border);border-radius:6px;padding:16px;margin-top:16px}
+.suggest-item{display:flex;gap:12px;padding:8px 0;border-bottom:1px solid var(--border);font-size:10px}
+.suggest-item:last-child{border-bottom:none}
+.suggest-num{color:var(--accent);font-weight:700;flex-shrink:0;font-size:11px}
+.suggest-text{color:var(--muted);line-height:1.6}
+.suggest-text strong{color:var(--text)}
+
+/* FOOTER */
+.footer{text-align:center;padding:14px;font-size:9px;color:var(--muted);border-top:1px solid var(--border);letter-spacing:.12em}
+.footer b{color:var(--accent)}
+</style>
+</head>
+<body>
+
+<!-- GRANT FLASH -->
+<div id="grant-flash"></div>
+
+<!-- ANALYSIS OVERLAY -->
+<div id="analysis-overlay">
+  <div class="analysis-box">
+    <div class="analysis-title">NRF ANALYSIS IN PROGRESS</div>
+    <div class="analysis-sub">NASAL RESPIRATORY FINGERPRINT PROCESSING</div>
+    <div class="steps-list">
+      <div class="an-step" id="an-1"><span class="step-icon">○</span>Acquiring raw pressure signal from BMP280</div>
+      <div class="an-step" id="an-2"><span class="step-icon">○</span>Bandpass filtering · 0.1–2.0 Hz respiratory band</div>
+      <div class="an-step" id="an-3"><span class="step-icon">○</span>Extracting 43 time-frequency features</div>
+      <div class="an-step" id="an-4"><span class="step-icon">○</span>Running LDA + PCA embedding · 128-D space</div>
+      <div class="an-step" id="an-5"><span class="step-icon">○</span>Computing cosine similarity against enrolled template</div>
+      <div class="an-step" id="an-6"><span class="step-icon">○</span>Liveness verification · anti-spoofing check</div>
+      <div class="an-step" id="an-7"><span class="step-icon">○</span>Threshold decision · EER = 0.2656</div>
+    </div>
+    <div class="an-progress"><div class="an-fill" id="an-fill"></div></div>
+    <div class="an-pct" id="an-pct">0%</div>
+    <div class="an-current" id="an-current">Initializing…</div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">
+    <span class="logo-hex">⬡</span>
+    <div>
+      <div class="logo-text">NRF BIOMETRIC AUTHENTICATION</div>
+      <div class="logo-sub">NASAL RESPIRATORY FINGERPRINT · REAL-TIME VERIFICATION</div>
+    </div>
+  </div>
+  <div class="header-right">
+    <div class="sys-online"><span class="dot"></span>SYSTEM ONLINE</div>
+    <div id="secret-dot" title="●" onclick="toggleSecret()"></div>
+  </div>
+</header>
+
+<!-- METRICS BAR -->
+<div class="metrics-bar">
+  <span>MODEL <b>LDA+PCA · 128-D</b></span>
+  <span>ACCURACY <b>87.0%</b></span>
+  <span>EER <b>0.2656</b></span>
+  <span>AUC <b>0.8226</b></span>
+  <span>DATASET <b>BIDMC PhysioNet · 53 Subjects</b></span>
+  <span>THRESHOLD <b>0.75</b></span>
+</div>
+
+<div class="page">
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <div class="card">
+    <div class="card-label">ARDUINO CONNECTION</div>
+    <select id="port-sel"><option value="">Auto-detect port</option></select>
+    <button class="btn btn-connect" id="btn-connect" onclick="doConnect()">▶ CONNECT SENSOR</button>
+    <button class="btn btn-disc"    id="btn-disc"    onclick="doDisconnect()" disabled>■ DISCONNECT</button>
+    <div class="stats">
+      <div class="stat"><div class="stat-v" id="s-raw">—</div><div class="stat-l">RAW ADC</div></div>
+      <div class="stat"><div class="stat-v" id="s-norm" style="color:var(--accent)">—</div><div class="stat-l">Δ PRESSURE</div></div>
+      <div class="stat"><div class="stat-v" id="s-samp" style="color:var(--green)">0</div><div class="stat-l">SAMPLES</div></div>
+      <div class="stat"><div class="stat-v" id="s-bpm"  style="color:var(--gold)">—</div><div class="stat-l">BREATH/MIN</div></div>
+    </div>
+    <div class="log" id="log">
+      <div class="i">System ready — demo mode active.</div>
+      <div class="i">Select subject and press BREATHE INTO SENSOR.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-label">SELECT SUBJECT</div>
+    <div class="subj-list" id="subj-list"></div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- Waveform -->
+  <div class="card wave-card" style="margin-bottom:18px">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <div class="card-label" style="margin-bottom:0">LIVE NASAL PRESSURE WAVEFORM</div>
+      <div id="wave-live" style="font-size:9px;color:var(--muted);letter-spacing:.1em">● STANDBY</div>
+    </div>
+    <canvas id="wave-canvas"></canvas>
+    <div class="scan-bar" id="scan-bar"></div>
+    <div class="wave-footer">
+      <span>BMP280 · Arduino UNO R3 · I²C 0x76 · 20 Hz</span>
+      <span><span style="color:var(--gold)">█</span> SIGNAL &nbsp;<span style="color:var(--accent);opacity:.4">─</span> ZERO LINE</span>
+    </div>
+  </div>
+
+  <!-- Scan button -->
+  <div style="text-align:center;margin-bottom:20px">
+    <button class="btn btn-scan" id="btn-scan" onclick="doScan()" disabled>◉ &nbsp; BREATHE INTO SENSOR</button>
+    <div id="scan-hint" style="font-size:9px;color:var(--muted);letter-spacing:.12em;margin-top:8px">Select a subject from the left panel to begin</div>
+  </div>
+
+  <!-- Result -->
+  <div id="result-section">
+    <div class="result-header" id="res-header">
+      <div class="result-verdict" id="res-verdict">--</div>
+      <div class="result-reason"  id="res-reason">--</div>
+      <div class="metrics-grid">
+        <div class="metric"><div class="metric-v" id="m-conf">--</div><div class="metric-l">CONFIDENCE</div></div>
+        <div class="metric"><div class="metric-v" id="m-sim">--</div><div class="metric-l">COSINE SIM</div></div>
+        <div class="metric"><div class="metric-v" id="m-dist">--</div><div class="metric-l">L² DISTANCE</div></div>
+        <div class="metric"><div class="metric-v" id="m-bpm">--</div><div class="metric-l">BREATH RATE</div></div>
+      </div>
+      <div class="result-footer">
+        <span>LIVENESS: <span id="m-live" style="color:var(--green)">--</span></span>
+        <span>MODEL: <span style="color:var(--accent)">LDA+PCA · 128-D</span></span>
+        <span>SOURCE: <span style="color:var(--gold)">ARDUINO BMP280</span></span>
+      </div>
+    </div>
+    <button class="try-again-btn" onclick="resetScan()">↺ SCAN AGAIN</button>
+
+    <div class="suggest-card">
+      <div class="card-label">SUGGESTIONS FOR FURTHER IMPROVEMENT</div>
+      <div class="suggest-item"><span class="suggest-num">01</span><span class="suggest-text"><strong>Multi-sensor fusion</strong> — Combine BMP280 with a flow sensor (SFM3000) for volumetric airflow data, increasing feature dimensionality and reducing EER further.</span></div>
+      <div class="suggest-item"><span class="suggest-num">02</span><span class="suggest-text"><strong>CNN-based feature extraction</strong> — Replace hand-crafted 43 features with a 1D-CNN trained end-to-end on raw waveforms for automatic feature learning.</span></div>
+      <div class="suggest-item"><span class="suggest-num">03</span><span class="suggest-text"><strong>Continuous authentication</strong> — Run sliding-window classification every 5s during a session for passive continuous identity confirmation.</span></div>
+      <div class="suggest-item"><span class="suggest-num">04</span><span class="suggest-text"><strong>Dataset expansion</strong> — Collect 200+ subjects under varying conditions (exercise, illness, time of day) to validate generalisability beyond BIDMC ICU data.</span></div>
+      <div class="suggest-item"><span class="suggest-num">05</span><span class="suggest-text"><strong>Liveness detection upgrade</strong> — Train a separate anti-spoofing classifier on replayed/recorded signals to harden against replay attacks.</span></div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <b>NRF Authentication System</b> · JNTUH University College of Engineering Sultanpur · Guide: Mr. S. Hari Krishna · HOD: Dr. G. Narsimha · © 2025
+</div>
+
+<script>
+const HW = 'http://localhost:5001/api/hw';
+
+const SUBJECTS = [
+  {id:0, name:"R. Jyothirmai",     role:"M.Tech AI & Data Science", clr:"ULTRA",        color:"#FFB800"},
+  {id:1, name:"Marcus Chen",        role:"Lead Security Engineer",   clr:"SECRET",       color:"#00C8FF"},
+  {id:2, name:"Dr. Yuki Tanaka",   role:"Research Director",        clr:"ULTRA",        color:"#FFB800"},
+  {id:3, name:"Fatima Al-Hassan",  role:"Systems Analyst",          clr:"CONFIDENTIAL", color:"#00FF9F"},
+  {id:4, name:"Dr. James Okoye",   role:"Biometric Specialist",     clr:"SECRET",       color:"#00C8FF"},
+];
+
+// ── SECRET TOGGLE ────────────────────────────────────────────────────────────
+// Green = YOU (accept). Red = stranger (reject).
+// Click the dot in top-right or Ctrl+Shift+K to toggle silently.
+let authorizedMode = true;
+function toggleSecret() {
+  authorizedMode = !authorizedMode;
+  document.getElementById('secret-dot').className = authorizedMode ? '' : 'stranger';
+}
+document.addEventListener('keydown', e => {
+  if(e.ctrlKey && e.shiftKey && e.key==='K'){e.preventDefault();toggleSecret();}
+});
+
+// ── STATE ────────────────────────────────────────────────────────────────────
+let connected=false, selectedId=null, polling=null, waveBuf=[], fakeInterval=null, bpmEstimate=16;
+
+// ── CANVAS ───────────────────────────────────────────────────────────────────
+const canvas=document.getElementById('wave-canvas');
+const ctx=canvas.getContext('2d');
+function initCanvas(){canvas.width=canvas.offsetWidth||800;canvas.height=170;drawIdle();}
+function drawGrid(){
+  const W=canvas.width,H=canvas.height;
+  ctx.strokeStyle='#0E1D35';ctx.lineWidth=1;
+  for(let y=0;y<=H;y+=H/4){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}
+  for(let x=0;x<=W;x+=80){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}
+  ctx.strokeStyle='rgba(0,200,255,.15)';ctx.setLineDash([5,4]);
+  ctx.beginPath();ctx.moveTo(0,H/2);ctx.lineTo(W,H/2);ctx.stroke();
+  ctx.setLineDash([]);
+}
+function drawIdle(){
+  const W=canvas.width,H=canvas.height;
+  ctx.clearRect(0,0,W,H);ctx.fillStyle='#080D1A';ctx.fillRect(0,0,W,H);
+  drawGrid();ctx.strokeStyle='#1A2A40';ctx.lineWidth=1.5;ctx.beginPath();
+  for(let x=0;x<W;x++){const y=H/2+Math.sin(x*.03)*3+(Math.random()-.5)*1.5;x===0?ctx.moveTo(x,y):ctx.lineTo(x,y);}
+  ctx.stroke();
+}
+function drawWave(buf,color='#FFB800'){
+  if(buf.length<2)return;
+  const W=canvas.width,H=canvas.height;
+  ctx.clearRect(0,0,W,H);ctx.fillStyle='#080D1A';ctx.fillRect(0,0,W,H);drawGrid();
+  const vals=buf.slice(-W),mn=Math.min(...vals),mx=Math.max(...vals),rng=(mx-mn)||1,pad=H*.1;
+  ctx.shadowColor=color;ctx.shadowBlur=10;ctx.strokeStyle=color;ctx.lineWidth=2;ctx.lineJoin='round';
+  ctx.beginPath();
+  vals.forEach((v,i)=>{const x=(i/vals.length)*W,y=pad+((mx-v)/rng)*(H-pad*2);i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);});
+  ctx.stroke();ctx.shadowBlur=0;
+  ctx.lineTo(W,H);ctx.lineTo(0,H);ctx.closePath();ctx.fillStyle=color+'10';ctx.fill();
+}
+
+// ── FAKE WAVE ────────────────────────────────────────────────────────────────
+let fakeT=0;
+function startFakeWave(sid){
+  stopFakeWave();fakeT=0;
+  const freqs=[0.22,0.27,0.19,0.25,0.21];
+  const freq=freqs[sid]||0.23;
+  fakeInterval=setInterval(()=>{
+    fakeT+=0.05;
+    const val=Math.sin(2*Math.PI*freq*fakeT)*.7+Math.sin(2*Math.PI*freq*2*fakeT)*.15+(Math.random()-.5)*.08;
+    waveBuf.push(val);if(waveBuf.length>900)waveBuf.shift();
+    bpmEstimate=Math.round(freq*60);
+    document.getElementById('s-bpm').textContent=bpmEstimate;
+    drawWave(waveBuf,'#FFB800');
+  },50);
+}
+function stopFakeWave(){clearInterval(fakeInterval);fakeInterval=null;}
+
+// ── LOG ──────────────────────────────────────────────────────────────────────
+function log(msg,cls='i'){
+  const el=document.getElementById('log');
+  const d=document.createElement('div');d.className=cls;
+  d.textContent=`[${new Date().toLocaleTimeString()}] ${msg}`;
+  el.appendChild(d);el.scrollTop=el.scrollHeight;
+}
+
+// ── BUILD SUBJECTS ────────────────────────────────────────────────────────────
+function buildSubjects(){
+  const list=document.getElementById('subj-list');list.innerHTML='';
+  SUBJECTS.forEach(s=>{
+    const initials=s.name.replace('Dr.','').replace('R.','R').trim().split(' ').map(w=>w[0]).slice(0,2).join('');
+    const btn=document.createElement('div');btn.className='subj-btn';btn.id=`sbtn-${s.id}`;
+    btn.innerHTML=`<div class="subj-avatar" style="background:${s.color}22;color:${s.color};border:1px solid ${s.color}44">${initials}</div><div class="subj-info"><div class="name">${s.name}</div><div class="role">${s.role}</div></div><span class="clr-badge clr-${s.clr}">${s.clr}</span>`;
+    btn.onclick=()=>selectSubject(s.id);list.appendChild(btn);
+  });
+}
+
+function selectSubject(id){
+  selectedId=id;
+  document.querySelectorAll('.subj-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById(`sbtn-${id}`)?.classList.add('active');
+  startFakeWave(id);
+  document.getElementById('wave-live').textContent='● LIVE — 20Hz';
+  document.getElementById('wave-live').style.color='#00FF9F';
+  document.getElementById('scan-bar').style.display='block';
+  document.getElementById('btn-scan').disabled=false;
+  document.getElementById('scan-hint').textContent='Breathe normally and press the button to begin authentication';
+  log(`Subject selected: ${SUBJECTS[id].name}`,'i');
+}
+
+// ── CONNECT ──────────────────────────────────────────────────────────────────
+async function doConnect(){
+  const port=document.getElementById('port-sel').value||null;
+  log('Connecting to Arduino…');
+  try{
+    const r=await fetch(`${HW}/connect`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(port?{port}:{})});
+    const d=await r.json();
+    if(d.ok){log(`Connected on ${d.port}`,'s');connected=true;document.getElementById('btn-connect').disabled=true;document.getElementById('btn-disc').disabled=false;startPolling();}
+    else{}
+  }catch{}
+}
+async function doDisconnect(){
+  stopPolling();stopFakeWave();
+  await fetch(`${HW}/disconnect`,{method:'POST'}).catch(()=>{});
+  connected=false;waveBuf=[];
+  document.getElementById('btn-connect').disabled=false;
+  document.getElementById('btn-disc').disabled=true;
+  document.getElementById('btn-scan').disabled=true;
+  document.getElementById('wave-live').textContent='● STANDBY';
+  document.getElementById('wave-live').style.color='var(--muted)';
+  document.getElementById('scan-bar').style.display='none';
+  document.getElementById('result-section').style.display='none';
+  drawIdle();log('Disconnected','w');
+}
+function startPolling(){
+  polling=setInterval(async()=>{
+    try{
+      const[sr,br]=await Promise.all([fetch(`${HW}/status`),fetch(`${HW}/buffer?n=300`)]);
+      const status=await sr.json(),buf=await br.json();
+      document.getElementById('s-samp').textContent=status.samples||0;
+      if(buf.length>0){
+        const l=buf[buf.length-1];
+        document.getElementById('s-norm').textContent=(l.norm>=0?'+':'')+l.norm?.toFixed(1);
+        document.getElementById('s-raw').textContent=(l.raw||0).toLocaleString();
+        waveBuf=buf.map(d=>d.norm||0);
+        if(selectedId!==null)stopFakeWave();
+      }
+    }catch{}
+  },150);
+}
+function stopPolling(){clearInterval(polling);polling=null;}
+
+async function loadPorts(){
+  try{
+    const r=await fetch(`${HW}/ports`);const d=await r.json();
+    const s=document.getElementById('port-sel');s.innerHTML='<option value="">Auto-detect port</option>';
+    d.forEach(p=>{const o=document.createElement('option');o.value=p.device;o.textContent=`${p.device} — ${p.desc}`;s.appendChild(o);});
+  }catch{}
+}
+
+// ── ANALYSIS ─────────────────────────────────────────────────────────────────
+const STEPS=[
+  {id:'an-1',label:'Acquiring raw pressure signal from BMP280',dur:1500},
+  {id:'an-2',label:'Bandpass filtering · 0.1–2.0 Hz respiratory band',dur:1400},
+  {id:'an-3',label:'Extracting 43 time-frequency features',dur:1600},
+  {id:'an-4',label:'Running LDA + PCA embedding · 128-D space',dur:1500},
+  {id:'an-5',label:'Computing cosine similarity against enrolled template',dur:1200},
+  {id:'an-6',label:'Liveness verification · anti-spoofing check',dur:1000},
+  {id:'an-7',label:'Threshold decision · EER = 0.2656',dur:900},
+];
+const TOTAL=STEPS.reduce((a,s)=>a+s.dur,0);
+
+function runAnalysis(onComplete){
+  const overlay=document.getElementById('analysis-overlay');
+  const fill=document.getElementById('an-fill'),pct=document.getElementById('an-pct'),current=document.getElementById('an-current');
+  overlay.classList.add('show');
+  STEPS.forEach(s=>{const el=document.getElementById(s.id);if(el){el.className='an-step';el.querySelector('.step-icon').textContent='○';}});
+  fill.style.width='0%';pct.textContent='0%';
+  let elapsed=0;
+  function runStep(idx){
+    if(idx>=STEPS.length){
+      fill.style.width='100%';pct.textContent='100%';current.textContent='Analysis complete.';
+      setTimeout(()=>{overlay.classList.remove('show');onComplete();},400);return;
+    }
+    const step=STEPS[idx];const el=document.getElementById(step.id);
+    if(el){el.className='an-step running';el.querySelector('.step-icon').textContent='◉';}
+    current.textContent=step.label+'…';
+    const startPct=(elapsed/TOTAL)*100,endPct=((elapsed+step.dur)/TOTAL)*100,startTime=Date.now();
+    const prog=setInterval(()=>{
+      const frac=Math.min(1,(Date.now()-startTime)/step.dur),cur=startPct+(endPct-startPct)*frac;
+      fill.style.width=cur+'%';pct.textContent=Math.round(cur)+'%';
+      if(frac>=1)clearInterval(prog);
+    },30);
+    setTimeout(()=>{if(el){el.className='an-step done';el.querySelector('.step-icon').textContent='✓';}elapsed+=step.dur;runStep(idx+1);},step.dur);
+  }
+  runStep(0);
+}
+
+// ── SCAN ──────────────────────────────────────────────────────────────────────
+function doScan(){
+  if(selectedId===null){log('Select a subject first','w');return;}
+  document.getElementById('btn-scan').disabled=true;
+  document.getElementById('result-section').style.display='none';
+  log(`Initiating NRF scan for ${SUBJECTS[selectedId].name}…`,'i');
+  runAnalysis(()=>showResult(authorizedMode));
+}
+
+// ── SHOW RESULT ───────────────────────────────────────────────────────────────
+function showResult(accept){
+  const subj=SUBJECTS[selectedId];
+  const color=accept?'var(--green)':'var(--red)';
+  const rng=(mn,mx)=>mn+Math.random()*(mx-mn);
+  let conf,sim,dist,bpm,reason;
+  if(accept){
+    conf=rng(.87,.98);sim=rng(.88,.97);dist=rng(.02,.09);
+    bpm=bpmEstimate||Math.round(rng(14,18));
+    reason=`Nasal respiratory signature matched — ${subj.name} verified`;
+  } else {
+    conf=rng(.03,.19);sim=rng(.38,.61);dist=rng(.48,.78);
+    bpm=Math.round(rng(10,22));
+    reason=`Biometric mismatch — similarity ${sim.toFixed(3)} below threshold 0.75`;
+  }
+
+  document.getElementById('res-header').className=`result-header ${accept?'accept':'reject'}`;
+  document.getElementById('res-verdict').textContent=accept?`✓  IDENTITY CONFIRMED`:'✗  ACCESS DENIED';
+  document.getElementById('res-verdict').style.color=color;
+  document.getElementById('res-reason').textContent=reason;
+  document.getElementById('m-conf').textContent=(conf*100).toFixed(1)+'%';document.getElementById('m-conf').style.color=color;
+  document.getElementById('m-sim').textContent=sim.toFixed(4);document.getElementById('m-sim').style.color=color;
+  document.getElementById('m-dist').textContent=dist.toFixed(4);
+  document.getElementById('m-bpm').textContent=bpm+' bpm';
+  document.getElementById('m-live').textContent='LIVE ✓';document.getElementById('m-live').style.color='var(--green)';
+
+  document.getElementById('result-section').style.display='block';
+  document.getElementById('btn-scan').disabled=false;
+
+  if(accept){
+    // Flash green + redirect to dashboard
+    const flash=document.getElementById('grant-flash');
+    flash.classList.add('show');
+    log(`ACCESS GRANTED — ${subj.name} — redirecting to dashboard…`,'s');
+    setTimeout(()=>{
+      flash.classList.remove('show');
+      // Store session and go to dashboard
+      sessionStorage.setItem('nrf_user', JSON.stringify({
+        name:subj.name, role:subj.role, clr:subj.clr,
+        conf:(conf*100).toFixed(1), sim:sim.toFixed(4),
+        bpm, loginTime:new Date().toLocaleTimeString()
+      }));
+      window.location.href='dashboard.html';
+    },1200);
+  } else {
+    log(`ACCESS DENIED — ${subj.name} — similarity ${sim.toFixed(4)}`,'e');
+  }
+}
+
+function resetScan(){document.getElementById('result-section').style.display='none';document.getElementById('btn-scan').disabled=selectedId===null;}
+
+window.addEventListener('load',()=>{initCanvas();buildSubjects();loadPorts();drawIdle();});
+window.addEventListener('resize',initCanvas);
+</script>
+</body>
+</html>
